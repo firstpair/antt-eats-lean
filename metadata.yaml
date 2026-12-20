@@ -1,0 +1,9 @@
+title: AnTT Eats Lean
+subtitle: Formal Verification with AnTT and Lean
+author: Alexy Khrabrov
+title_stem: antt-eats-lean
+publisher: First Pair Press
+lang: en-US
+cover_image: cover/antt-eats-lean-cover.png
+headboard_image: cover/antt-eats-lean-headboard.png
+description: A bicycle courier follows a verified route and ends up in the park. Write the proofs by hand in Lean and AnTT, discover what the first theorem missed and prove that the rider gets home. The Dudley Edition adds twenty-two conversations at the café.

@@ -1,0 +1,3 @@
+61008ed2c260628a2a73fdce1643d9cdcaeb02d94f9e0acd66c128da80c577f8  build/cargo/release/antt
+388fc89b22a125f72d275cb5bb737d1a2d8ff206ea02c2fe69ac8119aa8a3be7  /tmp/leanox-vox.0nXAq3Pg/release/antt-core
+Lean (version 4.36.0, x86_64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)

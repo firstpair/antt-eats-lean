@@ -1,0 +1,37 @@
+src/Lib.antt:81:19: goal ?next in `finish`
+    d : Turn
+    r : Route
+    unfolding join
+  ⊢ join (go d r) stop ≡ go d r  (computed: go d (join r stop) ≡ go d r)
+src/Lib.antt: 36 declaration(s) admitted, 0 rejected, 1 with holes (admitted by their signatures: --allow-holes); nothing from the cache (3 imported module(s) elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 3 of the kernel item(s) this session admitted
+src/Lib.antt:16:14: TypeMismatch: in `twice`: write the line `unfolding back` under the signature, as its one such line: a trial run with it got past this refusal
+  `back` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+  expected type `back (back east) ≡ east`, but this has type `back (back east) ≡ back (back east)`
+src/Lib.antt:15:1: note: a trial run of this declaration was admitted by the kernel. (in `twice`)
+  That run had the line `unfolding back` under its signature.
+  antt tried what this refusal may wait on.
+  Nothing of the trial is kept: the declaration stays refused until the line is written.
+  Added: `back` (`courier.back`).
+  These suffice; fewer may do.
+  Each added name stands on that line as this file can write it there.
+src/Lib.antt:31:1: DependsOnUnadmitted: 6 declarations that depend on `twice`, which was rejected, were not checked: as-function, dispatch, choose (via dispatch) and 3 more
+src/Lib.antt: 30 declaration(s) admitted, 7 rejected, 0 with holes; 28 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `courier`: 1 module(s) (1 with errors), 30 declaration(s) admitted, 7 not, with 3 module(s) of its dependencies (3 loaded from the cache (elaboration taken from it)); 269 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 28 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 1 of the unchanged module(s) not opened: this run's kernel saw none of their 47 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 30 declaration(s) admitted, 7 not, in 0.80 s
+src/Lib.antt:32:18: ExpectedFunctionType: in `as-function`: give it as `◌≡◌ {A = …}`, with the operator written before its operands (braces cannot stand between an operator's parts), or put the λ under a typed `let`
+  this λ is checked against a type not yet determined here
+  it depends on ?0 (the implicit argument {A} of `◌≡◌`)
+src/Lib.antt: 36 declaration(s) admitted, 1 rejected, 0 with holes; 34 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `courier`: 1 module(s) (1 with errors), 36 declaration(s) admitted, 1 not, with 3 module(s) of its dependencies (3 loaded from the cache (elaboration taken from it)); 269 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 34 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 1 of the unchanged module(s) not opened: this run's kernel saw none of their 47 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 36 declaration(s) admitted, 1 not, in 0.53 s
+src/Lib.antt:66:18: TacticRefused: in `within`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `n` = 0, `cap` = 1. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Lib.antt: 36 declaration(s) admitted, 1 rejected, 0 with holes; 36 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `courier`: 1 module(s) (1 with errors), 36 declaration(s) admitted, 1 not, with 3 module(s) of its dependencies (3 loaded from the cache (elaboration taken from it)); 269 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 36 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 1 of the unchanged module(s) not opened: this run's kernel saw none of their 47 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 36 declaration(s) admitted, 1 not, in 0.79 s
+src/Lib.antt:41:14: TypeMismatch: in `stay`: expected type `subst P (refl {A = Turn} {a = a}) x ≡ x`, but this has type `subst P (refl {A = Turn} {a = a}) x ≡ subst P (refl {A = Turn} {a = a}) x`
+  computed as far as they go, the two types are `Path (P a) (coe 0 1 (i. P a) x) x` (expected) and `Path (P a) (coe 0 1 (i. P a) x) (coe 0 1 (i. P a) x)` (found)
+src/Lib.antt:4:36: warning: `subst_refl` is brought in here and nothing in this file uses it: take it off the `use` line
+src/Lib.antt: 36 declaration(s) admitted, 1 rejected, 0 with holes; 36 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `courier`: 1 module(s) (1 with errors), 36 declaration(s) admitted, 1 not, with 3 module(s) of its dependencies (3 loaded from the cache (elaboration taken from it)); 269 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 36 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 1 of the unchanged module(s) not opened: this run's kernel saw none of their 47 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 36 declaration(s) admitted, 1 not, in 1.02 s

@@ -1,0 +1,14 @@
+/var/tmp/courier.wbW2Ow46
+src/Lib.antt: 37 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `courier`: 1 module(s), 37 declaration(s) admitted, 0 not, with 3 module(s) of its dependencies (3 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 3 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 37 declaration(s) admitted, 0 not, in 2.09 s
+src/Lib.antt: 37 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `courier`: 1 module(s), 37 declaration(s) admitted, 0 not, with 3 module(s) of its dependencies (3 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 3 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 37 declaration(s) admitted, 0 not, in 1.36 s
+kernel: new
+"/var/tmp/courier.wbW2Ow46/cache": 4 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/var/tmp/courier.wbW2Ow46/cache/records"
+kernel: proved
+"/var/tmp/courier.wbW2Ow46/cache": 4 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/var/tmp/courier.wbW2Ow46/cache/records"
+checked: 456 items
+native extensions enabled: nat; items that took an answer from native code: 4
+passed

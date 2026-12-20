@@ -1,0 +1,2 @@
+'Courier.safe' does not depend on any axioms
+'Courier.asFunction' depends on axioms: [Quot.sound]

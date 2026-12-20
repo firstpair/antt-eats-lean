@@ -1,0 +1,17 @@
+/* Keep the reading surface white across the full viewport. */
+html, body, body section, body article, body main {
+  background-color: #fff;
+  color: #000;
+}
+body p, body li, body td, body a, body code, body pre code {
+  color: #000;
+}
+body a { text-decoration: underline; }
+body th a, body th code { color: inherit; }
+pre, code {white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace;}
+pre {font-size:.78em; line-height:1.35; padding:.5em; border-left:2px solid #176462;}
+h1,h2 {font-family:sans-serif; text-align:left; page-break-after: avoid;}
+h1 {font-size:1.65em}
+h2 {font-size:1.24em}
+blockquote {margin:.75em .25em; padding-left:1em; border-left:.15em solid #9e461e}
+figure img {max-width:100%;height:auto}

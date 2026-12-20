@@ -1,0 +1,191 @@
+-- @imports
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from std.Logic use ∥∥₁_map
+from std.Path use ap, refl, subst, subst_refl, sym, ◌∙◌, ◌≡◌
+
+-- @turn
+data Turn : Type 0 where
+  east : Turn
+  west : Turn
+
+back : Turn → Turn
+back east = west
+back west = east
+
+twice : (d : Turn) → back (back d) ≡ d
+unfolding back
+twice east = refl
+twice west = refl
+
+-- @term
+relay : {A B C : Type 0} → (A → B) → (B → C) → A → C
+relay f g x = g (f x)
+
+-- @compose
+same : (a b c : Turn) → a ≡ b → b ≡ c → back a ≡ back c
+same a b c p q = ap back (p ∙ q)
+
+-- @path
+lift : (a b : Turn) → a ≡ b → back a ≡ back b
+lift a b p = λ i. back (p i)
+
+as-function : ◌≡◌ {A = Turn → Turn} (λ d. back (back d)) (λ d. d)
+as-function = λ i d. twice d i
+
+-- @transport
+move : (P : Turn → Type 0) (a b : Turn) → a ≡ b → P a → P b
+move P a b p x = subst P p x
+
+stay : (P : Turn → Type 0) (a : Turn) (x : P a) →
+       subst P refl x ≡ x
+stay P a x = subst_refl P x
+
+-- @witness
+dispatch : (d : Turn) → (e : Turn) × (back e ≡ d)
+dispatch d = (back d, twice d)
+
+choose : (d : Turn) → Turn
+choose d = (dispatch d).0
+
+receipt : (d : Turn) → ∥ ((e : Turn) × (back e ≡ d)) ∥₁
+receipt d = ∣ dispatch d ∣₁
+
+forget : {A B : Type 0} → (A → B) → ∥ A ∥₁ → ∥ B ∥₁
+forget f t = ∥∥₁_map t f
+
+-- @agree
+agree : {P : Type 0} → IsProp P → (x y : P) → x ≡ y
+agree h x y = h x y
+
+-- @cost
+fare : ℕ → ℕ
+fare n = n + 2
+
+within : (n cap : ℕ) → n + 3 ≤ cap → fare n ≤ cap
+unfolding fare
+within n cap h = omega
+
+-- @route
+data Route : Type 0 where
+  stop : Route
+  go : Turn → Route → Route
+
+join : Route → Route → Route
+join stop s = s
+join (go d r) s = go d (join r s)
+
+-- @unit
+finish : (r : Route) → join r stop ≡ r
+unfolding join
+finish stop = refl
+finish (go d r) = ap (go d) (finish r)
+
+-- @assoc
+group : (r s t : Route) →
+        join (join r s) t ≡ join r (join s t)
+unfolding join
+group stop s t = refl
+group (go d r) s t = rw (group r s t) refl
+
+-- @home
+home : Route → Route
+home stop = stop
+home (go d r) = join (home r) (go (back d) stop)
+
+undo-join : (r s : Route) →
+            home (join r s) ≡ join (home s) (home r)
+unfolding home join
+undo-join stop s = sym (finish (home s))
+undo-join (go d r) s =
+  rw (undo-join r s) (group (home s) (home r) (go (back d) stop))
+
+-- @involution
+round : (r : Route) → home (home r) ≡ r
+unfolding home join
+round stop = refl
+round (go d r) = rw (undo-join (home r) (go (back d) stop),
+                     twice d, round r) refl
+
+-- @walk
+data Place : Type 0 where
+  cafe : Place
+  pier : Place
+  park : Place
+
+step : Turn → Place → Place
+step east cafe = pier
+step east pier = park
+step east park = cafe
+step west cafe = park
+step west park = pier
+step west pier = cafe
+
+walk : Route → Place → Place
+walk stop x = x
+walk (go d r) x = walk r (step d x)
+
+-- @cancel
+cancel : (d : Turn) (x : Place) → step (back d) (step d x) ≡ x
+unfolding back step
+cancel east cafe = refl
+cancel east pier = refl
+cancel east park = refl
+cancel west cafe = refl
+cancel west pier = refl
+cancel west park = refl
+
+-- @walkjoin
+walk-join : (r s : Route) (x : Place) →
+            walk (join r s) x ≡ walk s (walk r x)
+unfolding walk join
+walk-join stop s x = refl
+walk-join (go d r) s x = walk-join r s (step d x)
+
+-- @safe
+safe : (r : Route) (x : Place) → walk (home r) (walk r x) ≡ x
+unfolding home walk
+safe stop x = refl
+safe (go d r) x =
+  rw (walk-join (home r) (go (back d) stop) (walk r (step d x)),
+      safe r (step d x)) (cancel d x)
+
+-- @counter
+wrong : Route → Route
+wrong r = r
+
+passes : (r : Route) → wrong (wrong r) ≡ r
+unfolding wrong
+passes r = refl
+
+misses : walk (wrong (go east stop)) (walk (go east stop) cafe) ≡ park
+unfolding wrong walk step
+misses = refl
+
+-- @shortcut
+shortcut : Route → Place → Place
+shortcut stop x = x
+shortcut (go d r) x = step (back d) (shortcut r x)
+
+shortcut-safe : (r : Route) (x : Place) → shortcut r (walk r x) ≡ x
+unfolding shortcut walk
+shortcut-safe stop x = refl
+shortcut-safe (go d r) x = rw (shortcut-safe r (step d x)) (cancel d x)
+
+-- @different
+different : park ≡ cafe → ⊥
+different p = cc
+
+-- @fusion
+coincide : (r : Route) (x : Place) → walk (home r) x ≡ shortcut r x
+unfolding home walk shortcut
+coincide stop x = refl
+coincide (go d r) x =
+  rw (walk-join (home r) (go (back d) stop) x)
+     (ap (step (back d)) (coincide r x))
+
+-- @order
+order : (r : Route) (x : Place) →
+        walk r (walk (home r) x) ≡ x
+order r x =
+  sym (ap (λ t. walk t (walk (home r) x)) (round r))
+  ∙ safe (home r) x

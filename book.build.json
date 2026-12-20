@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "bookRoot": "book",
+  "manuscript": "build/original/book.md",
+  "metadata": "metadata.yaml",
+  "stem": "antt-eats-lean",
+  "version": {
+    "source": "literal",
+    "value": "1.0.0"
+  },
+  "edition": "full",
+  "dist": "dist",
+  "buildDir": "build/original",
+  "primaryFormat": "typst",
+  "mobi": false,
+  "pandoc": {
+    "reader": "gfm",
+    "tocDepth": 2,
+    "numberSections": false
+  },
+  "pdf": {
+    "coverImage": "cover/antt-eats-lean-cover.png",
+    "coverWidth": "7.333333in",
+    "coverHeight": "11in",
+    "args": [
+      "--template=book/layout.typ"
+    ],
+    "imprint": "template"
+  },
+  "epub": {
+    "args": [
+      "--css",
+      "${repoRoot}/book/epub.css",
+      "--epub-cover-image",
+      "${repoRoot}/cover/antt-eats-lean-cover.png"
+    ],
+    "imprint": true
+  },
+  "headboardImage": "cover/antt-eats-lean-headboard.png",
+  "html": {
+    "splitLevel": 1
+  },
+  "cover": "book/original-cover.md",
+  "css": "book/reader.css",
+  "hooks": {
+    "prepare": "python3 scripts/build.py --prepare original"
+  }
+}
