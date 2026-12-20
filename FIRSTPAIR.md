@@ -24,6 +24,6 @@ Follow First Pair’s MANUAL.md. After full release approval run each command wi
 ```sh
 repo=$PWD
 cd ../firstpair
-npm run library:publish -- "$repo" --full --version-label "Original Edition" --no-deploy
+npm run library:publish -- "$repo" --full --version-label "Original Edition" --kicker "Finished book" --tags "AnTT,Lean,Rattle,Formal verification,Proof assistants" --no-deploy
 npm run library:publish -- "$repo/dudley/dist" --full --slug antt-eats-lean --shelf programming --version dudley --version-label "Dudley Edition" --no-deploy
 ```

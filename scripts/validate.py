@@ -6,12 +6,12 @@ os.chdir(Path(__file__).resolve().parent.parent)
 editions=[]
 for dud in (False,True):
     stem=Path('dudley/dist/antt-eats-lean-dudley' if dud else 'dist/antt-eats-lean')
-    md=stem.with_suffix('.md').read_text()
+    md=(Path('build')/('dudley' if dud else 'original')/'book.md').read_text()
     html=stem.with_suffix('.html').read_text()
     assert '{{' not in md and '@R@' not in md
     assert len(re.findall(r'^# ',md,re.M))==12
     assert ('Meet Dudley.' in md)==dud
-    assert len(re.findall(r'<h1 id=',html))==12
+    assert len(re.findall(r'<h1 [^>]*id=',html))==12
     assert html.count('data:image/png;base64,')==1+int(dud)
     for target in re.findall('href="#([^"]+)"',html):
         assert 'id="'+target+'"' in html, target

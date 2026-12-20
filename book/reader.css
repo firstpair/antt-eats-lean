@@ -30,7 +30,7 @@ pre{border-radius:0 .45em .45em 0}
 p:has(+ pre){break-after:avoid}
 body>figure img{max-width:65%}
 @media print{h1{break-before:page}pre,blockquote{break-inside:avoid}}
-header#title-block-header{display:grid;grid-template-columns:minmax(110px,32%) 1fr;align-items:center;column-gap:6%;padding:0 0 1.2em}
+header#title-block-header:has(> .jacket){display:grid;grid-template-columns:minmax(110px,32%) 1fr;align-items:center;column-gap:6%;padding:0 0 1.2em}
 header .jacket{grid-row:1/4;box-shadow:0 10px 20px #09283224}
 header .title{align-self:end;line-height:1.03}
 header .author{align-self:start;margin:0}
